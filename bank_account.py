@@ -1,5 +1,5 @@
 class BankAccount:
-    def init(self, owner, balance, is_active=True):
+    def __init__(self, owner, balance, is_active=True):
         self.owner = owner
         self.is_active = True
         self._history = []
@@ -39,44 +39,44 @@ class BankAccount:
     def history(self):
         return self._history.copy()
 
-    def len(self):
+    def __len__(self):
         return len(self._history)
 
-    def getitem(self, index):
+    def __getitem__(self, index):
         return self._history[index]
 
-    def str(self):
+    def __str__(self):
         return f"حساب {self.owner} | موجودی: {self._balance} تومان"
 
-    def repr(self):
+    def __repr__(self):
         return f"BankAccount({self.owner!r}, {self._balance!r})"
 
-    def eq(self, other):
+    def __eq__(self, other):
         if not isinstance(other, BankAccount):
             return NotImplemented
         return self._balance == other._balance
 
-    def lt(self, other):
+    def __lt__(self, other):
         if not isinstance(other, BankAccount):
             return NotImplemented
         return self._balance < other._balance
 
-    def add(self, other):
+    def __add__(self, other):
         if not isinstance(other, BankAccount):
             return NotImplemented
         return BankAccount(f"{self.owner} & {other.owner}", self._balance + other._balance)
 
-    def iadd(self, amount):
+    def __iadd__(self, amount):
         self.deposit(amount)
         return self
 
     def close_account(self):
         self.is_active = False
 
-    def float(self):
+    def __float__(self):
         return float(self._balance)
 
-    def bool(self):
+    def __bool__(self):
         if not self.is_active:
             return False
         if self._balance == 0:
